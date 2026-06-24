@@ -1,0 +1,177 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;LogVolt&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-slate-50 text-slate-900 font-sans antialiased pb-12"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-slate-200 px-4 py-4 flex justify-between items-center z-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-2xl font-bold tracking-tight text-indigo-600"&gt;⚡️ LogVolt&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="bg-indigo-50 text-indigo-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-indigo-100"&gt;Suivi Borne&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="max-w-md mx-auto p-4 space-y-6"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3"&gt;Consommation Globale (kWh)&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="h-48 w-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;canvas id="consumptionChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-lg font-bold text-slate-800"&gt;Nouvelle Recharge&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-2 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="setBorne('Maison')" id="btnMaison" class="py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-medium transition-all text-sm"&gt;🏠 Maison&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="setBorne('Publique')" id="btnPublique" class="py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium transition-all text-sm"&gt;🌐 Publique&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-semibold text-slate-500 mb-1"&gt;Énergie délivrée (kWh)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="kwhInput" placeholder="ex: 22.5" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;label class="block text-xs font-semibold text-slate-500 mb-1"&gt;Coût (€)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="costInput" placeholder="ex: 5.40" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="saveRecharge()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl shadow-md shadow-indigo-600/10 transition-all text-sm"&gt;Enregistrer la recharge&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider px-1"&gt;Dernières recharges&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="historyList" class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentBorne = 'Maison';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let recharges = JSON.parse(localStorage.getItem('logvolt_data')) || [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let chartInstance = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setBorne(type) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentBorne = type;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btnM = document.getElementById('btnMaison');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const btnP = document.getElementById('btnPublique');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(type === 'Maison') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnM.className = "py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-medium text-sm";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnP.className = "py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnP.className = "py-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 font-medium text-sm";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btnM.className = "py-2.5 rounded-xl border border-slate-200 text-slate-600 font-medium text-sm";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveRecharge() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const kwh = parseFloat(document.getElementById('kwhInput').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const cost = parseFloat(document.getElementById('costInput').value);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!kwh || !cost) return alert('Veuillez remplir les champs');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newLog = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: new Date().toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borne: currentBorne,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>kwh: kwh,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cost: cost</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>recharges.unshift(newLog);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem('logvolt_data', JSON.stringify(recharges));</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('kwhInput').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('costInput').value = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function deleteLog(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>recharges = recharges.filter(log =&gt; log.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem('logvolt_data', JSON.stringify(recharges));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateUI() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. Historique</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const list = document.getElementById('historyList');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(recharges.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>list.innerHTML = `&lt;p class="text-sm text-slate-400 text-center py-4"&gt;Aucune recharge enregistrée&lt;/p&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>list.innerHTML = recharges.map(log =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-3 rounded-xl border border-slate-100 flex justify-between items-center shadow-2xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span class="text-xl"&gt;${log.borne === 'Maison' ? '🏠' : '🌐'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm font-semibold text-slate-800"&gt;${log.borne}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs text-slate-400"&gt;${log.date}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-right flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm font-bold text-slate-800"&gt;${log.kwh} kWh&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-xs font-medium text-emerald-600"&gt;${log.cost.toFixed(2)} €&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="deleteLog(${log.id})" class="text-slate-300 hover:text-red-500 transition-colors text-lg pl-1"&gt;✕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. Graphique</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const ctx = document.getElementById('consumptionChart').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const graphData = [...recharges].reverse().slice(-7); // 7 derniers max</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const labels = graphData.map(d =&gt; d.date);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dataMaison = graphData.map(d =&gt; d.borne === 'Maison' ? d.kwh : 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dataPublique = graphData.map(d =&gt; d.borne === 'Publique' ? d.kwh : 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (chartInstance) chartInstance.destroy();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>chartInstance = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>labels: labels,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>datasets: [</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ label: '🏠 Maison', data: dataMaison, backgroundColor: '#4f46e5', borderRadius: 6 },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{ label: '🌐 Publique', data: dataPublique, backgroundColor: '#06b6d4', borderRadius: 6 }</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>]</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>plugins: { legend: { display: false } },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Premier lancement</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
